@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme ported 1:1 from the legacy project.
+ * CSS variables hold raw OKLCH channels (lightness chroma hue) so that
+ * tailwind.config.ts can wrap them as `oklch(var(--x) / <alpha-value>)`
+ * and opacity modifiers (bg-primary/40, border-border/60, ...) keep working.
+ */
+:root {
+  --radius: 1.25rem;
+
+  /* Brand orange from logo #F4612A */
+  --primary: 0.68 0.18 40;
+  --primary-foreground: 0.99 0.01 80;
+  --primary-soft: 0.94 0.05 50;
+
+  --background: 0.985 0.012 80;
+  --foreground: 0.22 0.04 40;
+
+  --card: 1 0 0;
+  --card-foreground: 0.22 0.04 40;
+  --popover: 1 0 0;
+  --popover-foreground: 0.22 0.04 40;
+
+  --secondary: 0.96 0.02 70;
+  --secondary-foreground: 0.3 0.05 40;
+
+  --muted: 0.96 0.015 70;
+  --muted-foreground: 0.5 0.03 50;
+
+  --accent: 0.9 0.08 60;
+  --accent-foreground: 0.3 0.06 40;
+
+  --leaf: 0.62 0.13 145;
+  --leaf-foreground: 0.99 0.01 145;
+
+  --cream: 0.97 0.025 80;
+  --whatsapp: 0.65 0.17 150;
+
+  --destructive: 0.6 0.22 28;
+  --destructive-foreground: 0.99 0.01 80;
+
+  --border: 0.9 0.02 70;
+  --input: 0.9 0.02 70;
+  --ring: 0.68 0.18 40;
+}
+
+.dark {
+  --background: 0.18 0.02 40;
+  --foreground: 0.97 0.01 80;
+  --card: 0.22 0.03 40;
+  --card-foreground: 0.97 0.01 80;
+  --popover: 0.22 0.03 40;
+  --popover-foreground: 0.97 0.01 80;
+  --primary: 0.72 0.18 40;
+  --primary-foreground: 0.18 0.02 40;
+  --primary-soft: 0.3 0.06 40;
+  --secondary: 0.28 0.03 40;
+  --secondary-foreground: 0.97 0.01 80;
+  --muted: 0.28 0.03 40;
+  --muted-foreground: 0.7 0.02 70;
+  --accent: 0.4 0.08 50;
+  --accent-foreground: 0.97 0.01 80;
+  --border: 1 0 0;
+  --input: 1 0 0;
+  --ring: 0.72 0.18 40;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .container-app {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 1200px;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .animate-float {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
